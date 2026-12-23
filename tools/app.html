@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Touchline</title>
+<meta name="claude:search" content="A phone-friendly soccer reference for a complete beginner. Explains league pyramids, promotion and relegation, cups, UEFA places, transfers and loans, with tables and win-or-loss stakes for clubs in Italy and Ukraine. A soccer guide and league-table tracker in deep blue and red.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Touchline">
+<meta name="theme-color" content="#1C2C6B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;--blue:#1C2C6B;--red:#C4202E;--bg:light-dark(#fff,#0E1430);--ink:light-dark(#141A33,#EDF0FB);--soft:light-dark(#4F587A,#AEB7D8);--line:light-dark(#D9DDEB,#2B3560);--panel:light-dark(#F1F3FA,#182046);--link:light-dark(#1C2C6B,#A9BBFF);--hot:light-dark(#C4202E,#FF8088);
+--up:light-dark(#0B6E8A,#6CCBE6);--po:light-dark(#4A55B0,#A7B0FF);--pl:light-dark(#9A5B00,#F0B45C);--dn:light-dark(#C4202E,#FF8088)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--blue)}
+body{color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#scroller{flex:1;overflow-y:auto;overflow-x:clip;overscroll-behavior:none;background:var(--bg);outline:0;display:flex;flex-direction:column}
+main{flex:1 0 auto}.col{max-width:760px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:34px}h2{font-size:23px;margin:34px 0 10px}h3{font-size:18px;margin:22px 0 6px}
+p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:7px}a{color:var(--link)}
+.top{background:var(--blue);color:#fff;padding:22px 0 24px}.top p{color:#D5DCF7;margin:8px 0 0}.top a{color:#fff}
+.stamp{font-size:14px;color:var(--soft);margin:14px 0 0}.top .stamp{color:#D5DCF7}.stamp b{color:inherit}.warn{color:var(--hot);font-weight:600}.top .warn{color:#FFC2C6}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+nav.tabs{background:var(--blue);display:flex;padding:0 4px calc(4px + env(safe-area-inset-bottom,0px))}
+nav.tabs a{flex:1;color:#C3CCEE;text-decoration:none;text-align:center;font-size:14px;font-weight:600;padding:14px 2px 11px;border-top:3px solid transparent}
+nav.tabs a[aria-current]{color:#fff;border-color:#FF5A66}
+.ladder{list-style:none;margin:18px 0 0;padding:0}.ladder li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;margin:0 0 3px;align-items:stretch}
+.ladder .t{background:#2C3F8C;color:#fff;font-size:13px;line-height:1.2;font-weight:700;padding:9px 10px;display:flex;align-items:center}
+.ladder .c{display:flex;flex-wrap:wrap;gap:6px;padding:3px 0;align-items:center;min-height:40px}
+.ladder .c a{background:#fff;color:#141A33;text-decoration:none;font-size:14px;font-weight:700;padding:8px 10px;min-height:36px;border-radius:3px}
+.ladder .c span{color:#B9C4EC;font-size:13px}
+.club{display:block;text-decoration:none;color:inherit;border-bottom:1px solid var(--line);padding:14px 0}
+.club .r{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.club b{font-size:18px;font-weight:800}.club .r span{font-weight:700;text-align:right;flex:none}
+.club small{display:block;font-size:14px;color:var(--soft)}
+.z{font-weight:700}.z.up{color:var(--up)}.z.po{color:var(--po)}.z.pl{color:var(--pl)}.z.dn{color:var(--dn)}
+.what{display:grid;gap:3px;margin:12px 0 18px}.what div{display:grid;grid-template-columns:74px minmax(0,1fr);background:var(--panel)}
+.what dt,.what .k{background:var(--blue);color:#fff;font-weight:800;padding:12px 10px}.what .v{padding:12px 14px}.what .loss{background:var(--red)}.what .draw{background:#59627F}
+.big{display:flex;gap:26px;flex-wrap:wrap;margin:18px 0 0}.big div{font-size:14px;color:#D5DCF7}.big b{display:block;font-size:38px;line-height:1;font-stretch:115%;font-weight:800;color:#fff}
+.back{display:inline-block;padding:10px 12px 10px 0;font-weight:600;font-size:15px}
+.pick{display:flex;gap:6px;overflow-x:auto;margin:18px -18px 6px;padding:2px 18px;scrollbar-width:none}.pick button{flex:none;border:1px solid var(--line);background:none;border-radius:3px;padding:10px 13px;min-height:44px;font-size:15px;font-weight:600}.pick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th{font-size:13px;color:var(--soft);font-weight:600;text-align:right;padding:8px 4px}td{padding:9px 4px;text-align:right;border-top:1px solid var(--line)}
+th:nth-child(2),td:nth-child(2){text-align:left}td:first-child,th:first-child{text-align:left;width:26px;color:var(--soft)}td:last-child{font-weight:800}
+tr.zone th{text-align:left;padding:14px 0 6px;font-size:14px;border-top:2px solid currentColor}tr.me td{background:var(--panel);font-weight:800}
+details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;padding:16px 34px 16px 0;font-size:19px;font-weight:800;font-stretch:108%;line-height:1.2;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;font-weight:500;color:var(--hot)}details[open]>summary::after{content:"\2212"}details>div{padding-bottom:14px}
+.gloss{display:grid;gap:10px;margin:0}.gloss dt{font-weight:800}.gloss dd{margin:0 0 4px}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding:14px 0}.row>b{font-size:22px;line-height:1.15;color:var(--hot)}
+.bar{height:8px;background:var(--panel);margin:8px 0}.bar i{display:block;height:100%;background:var(--blue)}:root[data-theme=dark] .bar i{background:#7C92F0}
+.tier{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:14px 0}.tier>b{font-size:30px;line-height:1;font-stretch:115%}.tier h3{margin:0 0 4px}.tier p{margin:0 0 6px}.yours{font-weight:700;color:var(--hot);font-size:15px}
+.note{background:var(--panel);padding:14px 16px;margin:14px 0}.note p:last-child{margin:0}
+.src{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+footer{background:var(--blue);color:#fff;padding:26px 0 24px;margin-top:36px}footer b{font-size:20px;font-stretch:112%}footer p{color:#D5DCF7;margin:6px 0 12px;font-size:15px}footer a{color:#fff;display:inline-block;padding:9px 18px 9px 0;font-size:15px;font-weight:600}footer .end{border-top:1px solid #42539B;padding-top:12px;font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:350px){table{font-size:13px}td,th{padding-left:2px;padding-right:2px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="scroller" tabindex="-1"><main id="view"></main>
+<footer><div class="col"><b>Touchline</b><p>Soccer, from the ground up.</p>
+<a href="#about">Set up on your phone</a><a href="#sources">Sources and dates</a>
+<div class="end"><span>&copy; 2026 Sean Jarnagin</span><span>Version 1.0</span></div></div></footer></div>
+<nav class="tabs" aria-label="Sections"><a href="#clubs">Clubs</a><a href="#learn">Learn</a><a href="#leagues">Leagues</a><a href="#tables">Tables</a><a href="#follow">Follow</a></nav>
+</div>
+
+<template id="t-learn"><div class="top"><div class="col"><h1>How soccer works</h1><p>Start at the top if you know nothing. Each topic stands on its own after that. These pages are stored in the app and never need a connection.</p></div></div><div class="col">
+<details open><summary>The basics</summary><div>
+<p>Two teams of eleven, two halves of 45 minutes, plus a few added minutes for stoppages. In a league match a draw is a real result, not a failure to finish.</p>
+<ul><li><b>Win:</b> 3 points. <b>Draw:</b> 1 point each. <b>Loss:</b> 0.</li><li>Every club plays every other club in its division twice, once at home and once away.</li><li>In most leagues there is no title playoff. The club with the most points after the last match is the champion.</li><li>The season runs from August to May or early June, usually with a winter pause.</li></ul>
+<p>The big idea: a club can be in several competitions at once. A <b>league</b> rewards nine months of consistency. A <b>cup</b> is knockout: lose and you are out.</p></div></details>
+<details><summary>What a result means</summary><div>
+<p>A score tells you who won. To know whether it matters, ask four questions:</p>
+<ol><li><b>Where does each club sit?</b> Most tables have places that promote, places that relegate, and a middle where little changes.</li><li><b>How big is the gap to the next line?</b> Three points is one win. Six is two wins with help.</li><li><b>How many matches remain?</b> A five-point gap in October is weather. In May it is nearly a verdict.</li><li><b>Who was the opponent?</b> Beating a close rival counts double in effect: you gain three and they gain none. People call that a "six-pointer".</li></ol>
+<h3>Reading a table row</h3>
+<p><b>P</b> played, <b>W</b> won, <b>D</b> drawn, <b>L</b> lost, <b>GD</b> goal difference (goals scored minus goals allowed), <b>Pts</b> points. Check P first. If a rival has played fewer matches, it has a "game in hand" and the gap may be smaller than it looks.</p>
+<h3>When clubs tie on points</h3>
+<p>In Italy and Ukraine the first tiebreaker is the results between the tied clubs, then goal difference. One exception: if two Serie A clubs tie for first, or for the last safe place, an extra match settles it.</p></div></details>
+<details><summary>League pyramids</summary><div>
+<p>American leagues are closed: the same teams every year. European soccer is a ladder. The top division sits above a second, which sits above a third, and so on down to village teams playing on Sunday.</p>
+<p>Two things follow. The higher you look, the fewer clubs there are. And lower down, divisions split into regional <b>groups</b> to keep travel short, so a club's real rivals are the other clubs in its own group.</p>
+<p>In principle a village side could climb to the top, one season at a time. The <a href="#leagues">Leagues page</a> shows both full ladders.</p></div></details>
+<details><summary>Promotion and relegation</summary><div>
+<p>At season's end the best clubs in a division move up and the worst move down. That is why a match between two bottom clubs in April can matter more than one between two comfortable ones.</p>
+<ul><li><b>Automatic:</b> finish in the top or bottom places and you move. No extra matches.</li><li><b>Promotion playoffs:</b> the next few clubs play knockout matches for one more place.</li><li><b>Play-out</b> (Italy): a relegation playoff. Two struggling clubs play home and away; the loser goes down. If one is too far behind on points, it goes down without playing.</li><li><b>Points deduction:</b> a league can take points away, often for unpaid wages or taxes. The table shows the reduced total.</li></ul>
+<p>Moving changes a club's income, the players it can keep and who it plays. Money can also move a club: one that cannot pay its bills may lose its place altogether, whatever its results.</p></div></details>
+<details><summary>Domestic cups</summary><div>
+<p>A domestic cup is a separate knockout tournament inside one country, played on scattered midweek dates. It has no effect on the league table.</p>
+<ul><li><b>Coppa Italia:</b> 44 clubs, mostly from Serie A and Serie B with a few from Serie C. The top eight from last season join late, in the round of 16. This year's final is May 19, 2027.</li><li><b>Coppa Italia Serie C and Serie D:</b> separate cups for the lower divisions.</li><li><b>Ukrainian Cup:</b> open to clubs from several levels, so small sides can meet giants.</li></ul>
+<p>Why care? The winner of the main cup earns a place in Europe. For a mid-table club, a few good nights can be worth more than a whole season of eighth places.</p></div></details>
+<details><summary>How clubs reach Europe (UEFA)</summary><div>
+<p>UEFA runs European soccer. Its three club competitions sit alongside the national leagues, and clubs qualify through last season's finish.</p>
+<ol><li><b>Champions League:</b> the best clubs. The biggest prize in club soccer.</li><li><b>Europa League:</b> the next level.</li><li><b>Conference League:</b> the third level, and a realistic goal for smaller nations.</li></ol>
+<p>Each one begins with 36 clubs in a single table. The top 8 go straight to the last 16; places 9 to 24 play off to join them; the rest are out. After that it is knockout.</p>
+<h3>How places are shared</h3><p>UEFA ranks countries by how their clubs have done in Europe over five seasons. That score is the <b>coefficient</b>. The top five countries get four Champions League places each; countries ranked 16th and below get one. The two countries that do best in a given season get one extra.</p>
+<h3>Italy, for next season</h3><ul><li>1st to 4th: Champions League</li><li>5th: Europa League</li><li>6th: Conference League, starting in its playoff round</li><li>Coppa Italia winner: Europa League. If that club already finished in the top five, the place passes down the table.</li><li>If Italy earns the extra Champions League place, everything shifts down one.</li></ul>
+<h3>Ukraine, for next season</h3><p>Ranked 23rd in the list that sets the places. The champion enters Champions League qualifying and must win several rounds to reach the main table. The cup winner goes to Europa League qualifying, and the next clubs in the league to Conference League qualifying.</p></div></details>
+<details><summary>Clubs and national teams</summary><div>
+<p>A player can have two teams at once. The <b>club</b> employs him, pays him and plays most weeks. The <b>national team</b> selects him by citizenship and gathers only a few times a year, when club leagues pause for an "international break".</p>
+<ul><li>National teams cannot buy players.</li><li>Teammates at a club may face each other for their countries.</li><li>The World Cup and the European Championship each come every four years. The Nations League fills the years between.</li></ul>
+<p>A strong league does not guarantee a strong national team. Italy missed the 2026 World Cup, its third in a row, after losing a penalty shootout to Bosnia and Herzegovina on March 31, 2026. Ukraine went out in the same playoffs, 3-1 to Sweden, in a match played in Spain because of the war.</p></div></details>
+<details><summary>Transfers, loans and fees</summary><div>
+<p>There is no draft and players are not usually traded for each other. A player is under contract to a club. If another club wants him, it pays to end that contract early.</p>
+<h3>The kinds of move</h3><ul><li><b>Transfer for a fee:</b> money goes from the buying club to the selling club. The player then agrees his own wages separately. Both deals must happen.</li><li><b>Free transfer:</b> his contract has run out, so no fee is owed. This is why clubs sell a year early rather than lose a player for nothing.</li><li><b>Loan:</b> he plays elsewhere for a set time but still belongs to his first club. The two clubs agree who pays his wages.</li><li><b>Loan with option to buy:</b> the borrower may buy him later at a set price. With an <b>obligation</b>, it must, sometimes only if a condition is met.</li></ul>
+<h3>Clauses you will see in headlines</h3><ul><li><b>Release clause:</b> a price written into the contract. Pay it and the club cannot refuse.</li><li><b>Sell-on:</b> the old club keeps a share of the next sale.</li><li><b>Add-ons:</b> extra payments if he plays or wins enough. That is why two reports can give two different fees.</li></ul>
+<h3>When, and the rules</h3><ul><li>Clubs can register players only in two <b>windows</b> each year. Italy's winter window runs December 28, 2026 to February 1, 2027.</li><li>World rules cap international loans at six players in and six out at a time, with exceptions for young and home-trained players.</li><li>Up to 5 percent of a fee is shared among the clubs that trained the player from age 12 to 23. A village club can be paid years later.</li></ul>
+<p>Small clubs live by this. They develop or borrow young players, sell the best, and start again. A good season often ends with the team being taken apart.</p></div></details>
+<details><summary>Words you will meet</summary><div><dl class="gloss">
+<div><dt>Classifica</dt><dd>The league table.</dd></div><div><dt>Girone</dt><dd>A group within a division. Also half a season: <i>andata</i> is the first half, <i>ritorno</i> the second.</dd></div><div><dt>Giornata</dt><dd>A round of matches.</dd></div><div><dt>Salvezza</dt><dd>Safety: avoiding relegation. For many clubs, this is the season's whole purpose.</dd></div><div><dt>Penalizzazione</dt><dd>A points deduction.</dd></div><div><dt>Derby</dt><dd>A match between neighbors or old rivals.</dd></div><div><dt>Clean sheet</dt><dd>A match with no goals allowed.</dd></div><div><dt>Aggregate</dt><dd>The combined score when two clubs play home and away.</dd></div><div><dt>Tur</dt><dd>Ukrainian for a round of matches.</dd></div></dl></div></details>
+</div></template>
+
+<template id="t-italy">
+<p>Nine levels, from Serie A to your cousin's team. The top three are professional; everything below is officially amateur.</p>
+<div class="tier"><b>1</b><div><h3>Serie A</h3><p>20 clubs. 1st is champion of Italy. The last 3 go down.</p><p class="yours">Bologna</p></div></div>
+<div class="tier"><b>2</b><div><h3>Serie B</h3><p>20 clubs. The top 2 go up, and places 3 to 8 play off for a third spot. The last 3 go down. 16th and 17th play each other to avoid being the fourth, unless they are more than 4 points apart.</p><p class="yours">Catanzaro</p></div></div>
+<div class="tier"><b>3</b><div><h3>Serie C</h3><p>60 clubs in 3 groups of 20. Each group winner goes up; places 2 to 10 enter a long playoff for one more place. Last goes down. 16th to 19th play out for survival, unless the gap between a pair is around 8 points or more.</p><p class="yours">Vis Pesaro (Group B), Cosenza and Crotone (Group C)</p></div></div>
+<div class="tier"><b>4</b><div><h3>Serie D</h3><p>162 clubs in 9 regional groups of 18. Only the winner of each group goes up. The last 2 go down; 13th to 16th play out.</p><p class="yours">Reggina and PraiaTortora (Group I)</p></div></div>
+<div class="tier"><b>5</b><div><h3>Eccellenza</h3><p>From here, each region runs its own leagues. Calabria has one group of 16. The winner goes to Serie D; runners-up get a national playoff.</p></div></div>
+<div class="tier"><b>6</b><div><h3>Promozione</h3><p>Two groups in Calabria. The winner goes up; places 2 to 5 play off.</p><p class="yours">Scalea 1912 (Group A), Capo Vaticano (Group B)</p></div></div>
+<div class="tier"><b>7</b><div><h3>Prima Categoria</h3><p>Four groups in Calabria, 61 clubs.</p><p class="yours">Villese and Bagnarese (Group D)</p></div></div>
+<div class="tier"><b>8</b><div><h3>Seconda Categoria</h3><p>Five groups in Calabria, 67 clubs. Towns, villages, neighbors.</p><p class="yours">Scillese (Group E), Ricadese (Group D)</p></div></div>
+<div class="tier"><b>9</b><div><h3>Terza Categoria</h3><p>The bottom step, run by province. Any new club starts here.</p></div></div>
+<div class="note"><p>Two oddities. Big clubs such as Inter and Atalanta enter under-23 teams in Serie C. And a club that goes bankrupt can restart several levels down, which is why some famous names appear in small leagues.</p></div></template>
+
+<template id="t-ukraine">
+<p>Three professional levels, then amateur soccer.</p>
+<div class="tier"><b>1</b><div><h3>Premier League (UPL)</h3><p>16 clubs, 30 rounds. The last 2 go down. 13th and 14th each play a two-match playoff against a First League club.</p><p class="yours">Chornomorets Odesa</p></div></div>
+<div class="tier"><b>2</b><div><h3>First League (Persha Liha)</h3><p>16 clubs. The top 2 go up; 3rd and 4th get the playoff against the UPL's 14th and 13th. Chornomorets came up from here in 2026 by finishing second.</p></div></div>
+<div class="tier"><b>3</b><div><h3>Second League (Druha Liha)</h3><p>Two groups, A and B. Both group winners go up.</p></div></div>
+<div class="tier"><b>4</b><div><h3>Amateur championship and regional leagues</h3><p>A national amateur competition, fed by leagues in each oblast (region) and, below those, in districts and cities.</p></div></div>
+<h2>How the war has changed the game</h2>
+<ul>
+<li><b>The league stopped, then came back.</b> Play halted with the full-scale invasion in February 2022 and that season ended with no champion. It resumed in August 2022. This is the fifth straight season played under full-scale war.</li>
+<li><b>Clubs live away from home.</b> Shakhtar left Donetsk in 2014 and now plays in Lviv. Zorya Luhansk and Kharkiv also play outside their home cities, because those are occupied or too near the front.</li>
+<li><b>Air-raid alerts stop matches.</b> Players leave the field and wait. On August 30, 2026, Chornomorets' home win over Kryvbas started late for this reason.</li>
+<li><b>Stadiums are hit.</b> On August 7, 2026, a Russian attack damaged the Chornomorets stadium in Odesa and injured a woman, a day before a home match against Kolos. The match was postponed. Dynamo Kyiv's stadium was damaged in May, and the league's own Kyiv office in December.</li>
+<li><b>Tables are uneven.</b> Postponed matches mean clubs have played different numbers. Always read the P column before judging a gap.</li>
+<li><b>No international matches at home.</b> The national team, and clubs in UEFA competitions, play "home" matches in other countries.</li></ul></template>
+
+<template id="t-about"><div class="top"><div class="col"><h1>Set up on your phone</h1><p>No app store and no login.</p></div></div><div class="col">
+<h2>iPhone</h2><ol><li>Open this page's web address in <b>Safari</b>.</li><li>Tap the <b>Share</b> button, the square with an arrow pointing up. On newer iPhones it may sit behind the three dots.</li><li>Scroll down and tap <b>Add to Home Screen</b>. If you see "Open as Web App", leave it on.</li><li>Tap <b>Add</b>.</li><li>Open it once from the new icon while you have a signal. That stores a copy on your phone.</li></ol>
+<h2>Android</h2><ol><li>Open the address in <b>Chrome</b>.</li><li>Tap the three dots, then <b>Add to Home screen</b> or <b>Install app</b>.</li></ol>
+<h2>What happens without a signal</h2><p>Every explanation still works, because it lives in the app. Tables show the last copy your phone saved, with its date. If the tables go more than ten days without a refresh, the date turns red.</p>
+<h2>How the tables stay current</h2><p>They are refreshed once a week, not live. For a score today, use the source link under any table.</p></div></template>
+
+<script id="baked" type="application/json">/*BAKED*/</script>
+<script src="app.js"></script>
+</body></html>

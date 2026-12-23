@@ -1,0 +1,1575 @@
+{
+ "updated": "2026-12-23T10:30:00-05:00",
+ "season": "2026-27",
+ "tables": {
+  "serieA": {
+   "name": "Serie A",
+   "through": "2026-12-20",
+   "src": "https://www.corrieredellosport.it/live/classifica-serie-a",
+   "srcName": "Corriere dello Sport",
+   "ded": {},
+   "rows": [
+    [
+     "Lazio",
+     16,
+     13,
+     3,
+     0,
+     40,
+     15,
+     42
+    ],
+    [
+     "Inter",
+     16,
+     11,
+     4,
+     1,
+     48,
+     25,
+     37
+    ],
+    [
+     "Milan",
+     16,
+     10,
+     5,
+     1,
+     32,
+     16,
+     35
+    ],
+    [
+     "Roma",
+     16,
+     10,
+     3,
+     3,
+     41,
+     17,
+     33
+    ],
+    [
+     "Como",
+     16,
+     10,
+     3,
+     3,
+     26,
+     14,
+     33
+    ],
+    [
+     "Juventus",
+     16,
+     8,
+     3,
+     5,
+     27,
+     17,
+     27
+    ],
+    [
+     "Frosinone",
+     16,
+     8,
+     3,
+     5,
+     37,
+     32,
+     27
+    ],
+    [
+     "Bologna",
+     16,
+     7,
+     4,
+     5,
+     22,
+     18,
+     25
+    ],
+    [
+     "Atalanta",
+     16,
+     6,
+     5,
+     5,
+     30,
+     29,
+     23
+    ],
+    [
+     "Napoli",
+     16,
+     5,
+     6,
+     5,
+     22,
+     18,
+     21
+    ],
+    [
+     "Torino",
+     16,
+     5,
+     4,
+     7,
+     22,
+     25,
+     19
+    ],
+    [
+     "Monza",
+     16,
+     6,
+     1,
+     9,
+     26,
+     31,
+     19
+    ],
+    [
+     "Cagliari",
+     16,
+     5,
+     2,
+     9,
+     11,
+     22,
+     17
+    ],
+    [
+     "Genoa",
+     16,
+     5,
+     2,
+     9,
+     15,
+     27,
+     17
+    ],
+    [
+     "Sassuolo",
+     16,
+     4,
+     3,
+     9,
+     22,
+     34,
+     15
+    ],
+    [
+     "Lecce",
+     16,
+     4,
+     1,
+     11,
+     15,
+     33,
+     13
+    ],
+    [
+     "Fiorentina",
+     16,
+     3,
+     3,
+     10,
+     21,
+     34,
+     12
+    ],
+    [
+     "Udinese",
+     16,
+     3,
+     3,
+     10,
+     18,
+     33,
+     12
+    ],
+    [
+     "Venezia",
+     16,
+     3,
+     2,
+     11,
+     11,
+     28,
+     11
+    ],
+    [
+     "Parma",
+     16,
+     3,
+     2,
+     11,
+     12,
+     30,
+     11
+    ]
+   ]
+  },
+  "serieB": {
+   "name": "Serie B",
+   "through": "2026-12-20",
+   "src": "https://www.legab.it/seriebkt/classifica",
+   "srcName": "Lega Serie B (official)",
+   "ded": {
+    "Juve Stabia": 4
+   },
+   "rows": [
+    [
+     "Palermo",
+     18,
+     12,
+     5,
+     1,
+     43,
+     21,
+     41
+    ],
+    [
+     "Modena",
+     18,
+     12,
+     3,
+     3,
+     32,
+     12,
+     39
+    ],
+    [
+     "Mantova",
+     18,
+     9,
+     6,
+     3,
+     30,
+     20,
+     33
+    ],
+    [
+     "Südtirol",
+     18,
+     7,
+     7,
+     4,
+     20,
+     19,
+     28
+    ],
+    [
+     "Avellino",
+     18,
+     7,
+     6,
+     5,
+     28,
+     20,
+     27
+    ],
+    [
+     "Ascoli",
+     18,
+     6,
+     9,
+     3,
+     28,
+     22,
+     27
+    ],
+    [
+     "Carrarese",
+     18,
+     8,
+     3,
+     7,
+     21,
+     18,
+     27
+    ],
+    [
+     "Benevento",
+     18,
+     7,
+     5,
+     6,
+     30,
+     22,
+     26
+    ],
+    [
+     "Pisa",
+     18,
+     6,
+     6,
+     6,
+     26,
+     26,
+     24
+    ],
+    [
+     "Sampdoria",
+     18,
+     7,
+     2,
+     9,
+     20,
+     27,
+     23
+    ],
+    [
+     "Verona",
+     18,
+     5,
+     7,
+     6,
+     27,
+     24,
+     22
+    ],
+    [
+     "Cremonese",
+     18,
+     5,
+     7,
+     6,
+     23,
+     22,
+     22
+    ],
+    [
+     "Cesena",
+     18,
+     5,
+     7,
+     6,
+     21,
+     23,
+     22
+    ],
+    [
+     "Arezzo",
+     18,
+     6,
+     4,
+     8,
+     15,
+     29,
+     22
+    ],
+    [
+     "Catanzaro",
+     18,
+     5,
+     5,
+     8,
+     24,
+     30,
+     20
+    ],
+    [
+     "Padova",
+     18,
+     5,
+     5,
+     8,
+     19,
+     25,
+     20
+    ],
+    [
+     "Juve Stabia",
+     18,
+     6,
+     5,
+     7,
+     22,
+     26,
+     19
+    ],
+    [
+     "Virtus Entella",
+     18,
+     3,
+     5,
+     10,
+     15,
+     28,
+     14
+    ],
+    [
+     "Empoli",
+     18,
+     3,
+     5,
+     10,
+     20,
+     34,
+     14
+    ],
+    [
+     "Vicenza",
+     18,
+     2,
+     6,
+     10,
+     20,
+     36,
+     12
+    ]
+   ]
+  },
+  "serieCB": {
+   "name": "Serie C, Group B",
+   "through": "2026-12-21",
+   "src": "https://www.corrieredellosport.it/live/classifica-serie-c-girone-b",
+   "srcName": "Corriere dello Sport",
+   "ded": {},
+   "rows": [
+    [
+     "Spezia",
+     19,
+     15,
+     3,
+     1,
+     37,
+     12,
+     48
+    ],
+    [
+     "Ravenna",
+     19,
+     14,
+     3,
+     2,
+     42,
+     12,
+     45
+    ],
+    [
+     "Pescara",
+     19,
+     9,
+     7,
+     3,
+     28,
+     20,
+     34
+    ],
+    [
+     "Guidonia",
+     19,
+     8,
+     7,
+     4,
+     33,
+     23,
+     31
+    ],
+    [
+     "Latina",
+     19,
+     8,
+     7,
+     4,
+     26,
+     16,
+     31
+    ],
+    [
+     "Torres",
+     19,
+     8,
+     5,
+     6,
+     20,
+     21,
+     29
+    ],
+    [
+     "Atalanta U23",
+     19,
+     8,
+     3,
+     8,
+     23,
+     25,
+     27
+    ],
+    [
+     "Reggiana",
+     19,
+     7,
+     5,
+     7,
+     25,
+     21,
+     26
+    ],
+    [
+     "Pineto",
+     19,
+     6,
+     8,
+     5,
+     19,
+     18,
+     26
+    ],
+    [
+     "Forlì",
+     19,
+     6,
+     8,
+     5,
+     25,
+     25,
+     26
+    ],
+    [
+     "Perugia",
+     19,
+     7,
+     3,
+     9,
+     24,
+     26,
+     24
+    ],
+    [
+     "Grosseto",
+     19,
+     6,
+     6,
+     7,
+     32,
+     35,
+     24
+    ],
+    [
+     "Livorno",
+     19,
+     6,
+     6,
+     7,
+     20,
+     24,
+     24
+    ],
+    [
+     "Campobasso",
+     19,
+     6,
+     6,
+     7,
+     24,
+     33,
+     24
+    ],
+    [
+     "Pianese",
+     19,
+     3,
+     9,
+     7,
+     21,
+     27,
+     18
+    ],
+    [
+     "Vado",
+     19,
+     4,
+     6,
+     9,
+     18,
+     30,
+     18
+    ],
+    [
+     "Gubbio",
+     19,
+     5,
+     2,
+     12,
+     20,
+     31,
+     17
+    ],
+    [
+     "Sambenedettese",
+     19,
+     4,
+     4,
+     11,
+     23,
+     33,
+     16
+    ],
+    [
+     "Ostia Mare",
+     19,
+     3,
+     6,
+     10,
+     14,
+     26,
+     15
+    ],
+    [
+     "Vis Pesaro",
+     19,
+     3,
+     4,
+     12,
+     20,
+     36,
+     13
+    ]
+   ]
+  },
+  "serieCC": {
+   "name": "Serie C, Group C",
+   "through": "2026-12-21",
+   "src": "https://www.corrieredellosport.it/live/classifica-serie-c-girone-c",
+   "srcName": "Corriere dello Sport",
+   "ded": {
+    "Crotone": 6
+   },
+   "rows": [
+    [
+     "Potenza",
+     19,
+     13,
+     4,
+     2,
+     50,
+     24,
+     43
+    ],
+    [
+     "Monopoli",
+     19,
+     9,
+     6,
+     4,
+     21,
+     12,
+     33
+    ],
+    [
+     "Bari",
+     19,
+     8,
+     8,
+     3,
+     26,
+     17,
+     32
+    ],
+    [
+     "Cerignola",
+     19,
+     9,
+     4,
+     6,
+     31,
+     22,
+     31
+    ],
+    [
+     "Catania",
+     19,
+     8,
+     5,
+     6,
+     32,
+     18,
+     29
+    ],
+    [
+     "Casertana",
+     19,
+     7,
+     8,
+     4,
+     27,
+     21,
+     29
+    ],
+    [
+     "Inter U23",
+     19,
+     8,
+     5,
+     6,
+     33,
+     29,
+     29
+    ],
+    [
+     "Picerno",
+     19,
+     8,
+     3,
+     8,
+     32,
+     29,
+     27
+    ],
+    [
+     "Sorrento",
+     19,
+     7,
+     5,
+     7,
+     24,
+     24,
+     26
+    ],
+    [
+     "Scafatese",
+     19,
+     6,
+     8,
+     5,
+     28,
+     30,
+     26
+    ],
+    [
+     "Barletta",
+     19,
+     5,
+     9,
+     5,
+     21,
+     19,
+     24
+    ],
+    [
+     "Salernitana",
+     19,
+     5,
+     9,
+     5,
+     23,
+     23,
+     24
+    ],
+    [
+     "Cavese",
+     19,
+     5,
+     8,
+     6,
+     29,
+     28,
+     23
+    ],
+    [
+     "Savoia",
+     19,
+     5,
+     8,
+     6,
+     26,
+     32,
+     23
+    ],
+    [
+     "Altamura",
+     19,
+     6,
+     5,
+     8,
+     19,
+     26,
+     23
+    ],
+    [
+     "Casarano",
+     19,
+     6,
+     5,
+     8,
+     22,
+     30,
+     23
+    ],
+    [
+     "Cosenza",
+     19,
+     5,
+     6,
+     8,
+     18,
+     31,
+     21
+    ],
+    [
+     "Foggia",
+     19,
+     5,
+     3,
+     11,
+     18,
+     28,
+     18
+    ],
+    [
+     "Giugliano",
+     19,
+     5,
+     2,
+     12,
+     22,
+     48,
+     17
+    ],
+    [
+     "Crotone",
+     19,
+     2,
+     5,
+     12,
+     18,
+     29,
+     5
+    ]
+   ]
+  },
+  "upl": {
+   "name": "Ukrainian Premier League",
+   "through": "2026-12-14",
+   "src": "https://sport.ua/uk/news/936164-v-ukraini-bude-noviy-chempion-salenko-pro-minule-ta-maybutnie-v-upl",
+   "srcName": "Sport.ua",
+   "ded": {},
+   "rows": [
+    [
+     "Polissya Zhytomyr",
+     16,
+     12,
+     3,
+     1,
+     37,
+     12,
+     39
+    ],
+    [
+     "Shakhtar Donetsk",
+     15,
+     9,
+     5,
+     1,
+     23,
+     6,
+     32
+    ],
+    [
+     "Dynamo Kyiv",
+     15,
+     10,
+     2,
+     3,
+     23,
+     13,
+     32
+    ],
+    [
+     "Karpaty Lviv",
+     16,
+     8,
+     6,
+     2,
+     29,
+     12,
+     30
+    ],
+    [
+     "LNZ Cherkasy",
+     15,
+     8,
+     4,
+     3,
+     21,
+     12,
+     28
+    ],
+    [
+     "Kharkiv",
+     15,
+     8,
+     1,
+     6,
+     24,
+     16,
+     25
+    ],
+    [
+     "Zorya Luhansk",
+     16,
+     7,
+     4,
+     5,
+     19,
+     16,
+     25
+    ],
+    [
+     "Bukovyna Chernivtsi",
+     16,
+     4,
+     8,
+     4,
+     17,
+     17,
+     20
+    ],
+    [
+     "Kolos Kovalivka",
+     15,
+     4,
+     3,
+     8,
+     16,
+     24,
+     15
+    ],
+    [
+     "Obolon Kyiv",
+     16,
+     3,
+     6,
+     7,
+     12,
+     24,
+     15
+    ],
+    [
+     "Veres Rivne",
+     16,
+     4,
+     3,
+     9,
+     12,
+     25,
+     15
+    ],
+    [
+     "Livyi Bereh Kyiv",
+     15,
+     2,
+     7,
+     6,
+     11,
+     17,
+     13
+    ],
+    [
+     "Epitsentr",
+     16,
+     3,
+     4,
+     9,
+     13,
+     27,
+     13
+    ],
+    [
+     "Chornomorets Odesa",
+     15,
+     3,
+     3,
+     9,
+     12,
+     18,
+     12
+    ],
+    [
+     "Kryvbas Kryvyi Rih",
+     15,
+     2,
+     6,
+     7,
+     12,
+     22,
+     12
+    ],
+    [
+     "Kudrivka",
+     14,
+     2,
+     3,
+     9,
+     14,
+     34,
+     9
+    ]
+   ]
+  },
+  "serieDI": {
+   "name": "Serie D, Group I",
+   "through": "2026-12-20",
+   "src": "https://www.sportmenews.it/serie-d-l-17-giornata-la-vibonese-e-campione-dinverno-reggina-a-3-bene-milazzo-ko-igea-risultati-e-classifica/",
+   "srcName": "SportMe News",
+   "ded": {
+    "Siracusa": 7,
+    "Gela": 1,
+    "Trapani": 5
+   },
+   "rows": [
+    [
+     "Vibonese",
+     17,
+     40
+    ],
+    [
+     "Reggina",
+     17,
+     37
+    ],
+    [
+     "Sambiase",
+     17,
+     36
+    ],
+    [
+     "Avola",
+     17,
+     26
+    ],
+    [
+     "Milazzo",
+     17,
+     26
+    ],
+    [
+     "Igea Virtus",
+     17,
+     24
+    ],
+    [
+     "Siracusa",
+     17,
+     23
+    ],
+    [
+     "Nissa",
+     17,
+     23
+    ],
+    [
+     "PraiaTortora",
+     17,
+     23
+    ],
+    [
+     "Gela",
+     17,
+     22
+    ],
+    [
+     "Athletic Palermo",
+     17,
+     22
+    ],
+    [
+     "Licata",
+     17,
+     22
+    ],
+    [
+     "Modica",
+     17,
+     20
+    ],
+    [
+     "Trapani",
+     17,
+     18
+    ],
+    [
+     "Vigor Lamezia",
+     17,
+     16
+    ],
+    [
+     "CastrumFavara",
+     17,
+     14
+    ],
+    [
+     "Ragusa",
+     17,
+     9
+    ],
+    [
+     "Enna",
+     17,
+     7
+    ]
+   ]
+  },
+  "promA": {
+   "name": "Promozione Calabria, Group A",
+   "through": "2026-12-20",
+   "src": "https://vibosport.it/promozione-cassano-e-bovalinese-regine-dinverno-pizzo-da-applausi/",
+   "srcName": "Vibo Sport",
+   "ded": {
+    "Scalea 1912": 3
+   },
+   "rows": [
+    [
+     "Cassano Sybaris",
+     15,
+     34
+    ],
+    [
+     "Rocca di Neto",
+     15,
+     32
+    ],
+    [
+     "Corigliano",
+     15,
+     31
+    ],
+    [
+     "Cotronei",
+     15,
+     28
+    ],
+    [
+     "Soccer Montalto",
+     15,
+     28
+    ],
+    [
+     "Bisignano",
+     15,
+     28
+    ],
+    [
+     "Kratos Bisignano",
+     15,
+     19
+    ],
+    [
+     "Scalea 1912",
+     15,
+     17
+    ],
+    [
+     "City Rende",
+     15,
+     17
+    ],
+    [
+     "Mesoraca",
+     15,
+     15
+    ],
+    [
+     "Campora",
+     15,
+     15
+    ],
+    [
+     "San Fili",
+     15,
+     15
+    ],
+    [
+     "Virtus Acri",
+     15,
+     14
+    ],
+    [
+     "Scandale",
+     15,
+     13
+    ],
+    [
+     "Pino Donato Taverna",
+     15,
+     10
+    ],
+    [
+     "Silana",
+     15,
+     10
+    ]
+   ]
+  },
+  "promB": {
+   "name": "Promozione Calabria, Group B",
+   "through": "2026-12-20",
+   "src": "https://vibosport.it/promozione-cassano-e-bovalinese-regine-dinverno-pizzo-da-applausi/",
+   "srcName": "Vibo Sport",
+   "ded": {},
+   "rows": [
+    [
+     "Bovalinese",
+     15,
+     41
+    ],
+    [
+     "Sporting Polistena",
+     15,
+     36
+    ],
+    [
+     "Africo",
+     15,
+     36
+    ],
+    [
+     "Roccella",
+     15,
+     26
+    ],
+    [
+     "Capo Vaticano",
+     15,
+     25
+    ],
+    [
+     "Catona",
+     15,
+     23
+    ],
+    [
+     "Pizzo",
+     15,
+     23
+    ],
+    [
+     "Locri",
+     15,
+     22
+    ],
+    [
+     "Val Gallico",
+     15,
+     20
+    ],
+    [
+     "Melitese",
+     15,
+     19
+    ],
+    [
+     "Atletico Maida",
+     15,
+     16
+    ],
+    [
+     "Siderno",
+     15,
+     14
+    ],
+    [
+     "Bovese",
+     15,
+     13
+    ],
+    [
+     "Sporting Cittanova",
+     15,
+     8
+    ],
+    [
+     "Melito",
+     15,
+     7
+    ],
+    [
+     "Rosarnese",
+     15,
+     7
+    ]
+   ]
+  }
+ },
+ "clubs": [
+  {
+   "id": "bologna",
+   "name": "Bologna",
+   "place": "Bologna, Emilia-Romagna",
+   "group": "Italy",
+   "tier": 1,
+   "league": "Serie A",
+   "table": "serieA",
+   "team": "Bologna",
+   "note": "Bologna closed 2026 with a 3-1 win at Fiorentina. Europe is within one good weekend; relegation is a long way down. They also have a second road: a Coppa Italia quarterfinal against Inter. Winning that cup brings a Europa League place whatever the league table says.",
+   "next": {
+    "date": "2027-02-03",
+    "text": "Inter, Coppa Italia quarterfinal (Feb 3 is the listed date)",
+    "src": "https://matchcalendar.football/it/competition/coppa-italia/bracket/",
+    "cup": true
+   }
+  },
+  {
+   "id": "vispesaro",
+   "name": "Vis Pesaro",
+   "place": "Pesaro, Marche",
+   "group": "Italy",
+   "tier": 3,
+   "league": "Serie C, Group B",
+   "table": "serieCB",
+   "team": "Vis Pesaro",
+   "note": "Last at the halfway mark, and last place is the only one that goes down with no second chance. The first job is modest: stop being last. That alone turns certain relegation into a play-out.",
+   "next": {
+    "date": "2027-01-04",
+    "text": "Pescara, at home",
+    "src": "https://www.livesoccertv.com/teams/italy/vis-pesaro/"
+   }
+  },
+  {
+   "id": "catanzaro",
+   "name": "Catanzaro",
+   "place": "Catanzaro, Calabria",
+   "group": "Italy",
+   "tier": 2,
+   "league": "Serie B",
+   "table": "serieB",
+   "team": "Catanzaro",
+   "note": "Calabria's highest-placed club. They were bottom in September and have climbed out of the danger places since. The table is tight: the promotion playoffs and the relegation play-out are both close.",
+   "next": {
+    "date": "2026-12-27",
+    "text": "Empoli, at home",
+    "src": "https://www.legab.it/seriebkt/squadra/catanzaro"
+   }
+  },
+  {
+   "id": "cosenza",
+   "name": "Cosenza",
+   "place": "Cosenza, Calabria",
+   "group": "Italy",
+   "tier": 3,
+   "league": "Serie C, Group C",
+   "table": "serieCC",
+   "team": "Cosenza",
+   "note": "In the play-out places after losing 3-0 at home to Barletta on December 19. Four clubs sit just above on the same points, so one win can jump several places at once."
+  },
+  {
+   "id": "crotone",
+   "name": "Crotone",
+   "place": "Crotone, Calabria",
+   "group": "Italy",
+   "tier": 3,
+   "league": "Serie C, Group C",
+   "table": "serieCC",
+   "team": "Crotone",
+   "note": "They earned 11 points on the field and had 6 taken away as a penalty. One win barely moves them; they need a run of wins just to reach the play-out places."
+  },
+  {
+   "id": "reggina",
+   "name": "Reggina",
+   "place": "Reggio Calabria",
+   "group": "Italy",
+   "tier": 4,
+   "league": "Serie D, Group I",
+   "table": "serieDI",
+   "team": "Reggina",
+   "note": "The clearest title race on this list. Only first place is promoted. Vibonese, Reggina and Sambiase are all from Calabria and all within four points. Second place earns a playoff, but winning it only puts a club in line if a Serie C place falls vacant."
+  },
+  {
+   "id": "chornomorets",
+   "name": "Chornomorets Odesa",
+   "place": "Odesa, Ukraine",
+   "group": "Ukraine",
+   "tier": 1,
+   "league": "Ukrainian Premier League",
+   "table": "upl",
+   "team": "Chornomorets Odesa",
+   "note": "Promoted last summer and now fighting to stay. The league is on winter break. They return against Kolos, who are only three points ahead, so that match moves both clubs at once.",
+   "next": {
+    "date": "2027-02-27",
+    "text": "Kolos Kovalivka, away",
+    "src": "https://www.voetbalprimeur.nl/clubs/chornomorets-odessa"
+   }
+  },
+  {
+   "id": "scillese",
+   "name": "Scillese",
+   "place": "Scilla (Reggio Calabria)",
+   "group": "Near Scilla",
+   "tier": 8,
+   "league": "Seconda Categoria, Group E",
+   "pos": "Position not confirmed",
+   "note": "Scilla's own club, listed by the regional federation as A.C. Scillese 2012. The division is confirmed by the federation's official notice, but I could not find a complete current table, so no position is shown rather than a guess.",
+   "asof": "2026-09-25",
+   "src": "https://vibosport.it/seconda-categoria-ufficializzati-i-gironi-67-societa-al-via-si-parte-l11-ottobre/",
+   "srcName": "Vibo Sport, reporting official notice 39"
+  },
+  {
+   "id": "villese",
+   "name": "Villese",
+   "place": "Villa San Giovanni, next to Scilla",
+   "group": "Near Scilla",
+   "tier": 7,
+   "league": "Prima Categoria, Group D",
+   "pos": "13 points after 10 rounds",
+   "note": "One division above Scillese. Since that table: a 5-1 win, a 2-2 draw with Campese and a 3-1 win over Gallinese.",
+   "asof": "2026-11-30",
+   "src": "https://vibosport.it/prima-categoria-guardavalle-corsaro-a-santonofrio-la-stella-mileto-ne-fa-nove/",
+   "srcName": "Vibo Sport"
+  },
+  {
+   "id": "bagnarese",
+   "name": "Bagnarese",
+   "place": "Bagnara Calabra, next to Scilla",
+   "group": "Near Scilla",
+   "tier": 7,
+   "league": "Prima Categoria, Group D",
+   "pos": "7 points after 10 rounds",
+   "note": "Near the bottom of the same group as Villese, so the two meet twice a season: a true neighbors' derby. Bagnarese won the first one 1-0. They drew 4-4 with Taurianova in round 13.",
+   "asof": "2026-11-30",
+   "src": "https://vibosport.it/prima-categoria-guardavalle-corsaro-a-santonofrio-la-stella-mileto-ne-fa-nove/",
+   "srcName": "Vibo Sport"
+  },
+  {
+   "id": "scalea",
+   "name": "Scalea 1912",
+   "place": "Scalea, next to Santa Domenica Talao",
+   "group": "Near Santa Domenica Talao (Cosenza)",
+   "tier": 6,
+   "league": "Promozione Calabria, Group A",
+   "table": "promA",
+   "team": "Scalea 1912",
+   "note": "Scalea and Santa Domenica Talao share a train station. The club has had 3 points deducted this season; the table already includes that."
+  },
+  {
+   "id": "praiatortora",
+   "name": "PraiaTortora",
+   "place": "Praia a Mare and Tortora, up the coast",
+   "group": "Near Santa Domenica Talao (Cosenza)",
+   "tier": 4,
+   "league": "Serie D, Group I",
+   "table": "serieDI",
+   "team": "PraiaTortora",
+   "note": "In Serie D after winning Calabria's Eccellenza last season. They share a group with Reggina, so you can follow both in one table."
+  },
+  {
+   "id": "capovaticano",
+   "name": "Capo Vaticano",
+   "place": "Ricadi, the comune that includes Santa Domenica",
+   "group": "Near Santa Domenica di Ricadi (Vibo Valentia)",
+   "tier": 6,
+   "league": "Promozione Calabria, Group B",
+   "table": "promB",
+   "team": "Capo Vaticano",
+   "note": "In the last of the promotion playoff places. They held second-placed Polistena 0-0 in the final match of the year."
+  },
+  {
+   "id": "ricadese",
+   "name": "Ricadese",
+   "place": "Ricadi, the comune that includes Santa Domenica",
+   "group": "Near Santa Domenica di Ricadi (Vibo Valentia)",
+   "tier": 8,
+   "league": "Seconda Categoria, Group D",
+   "pos": "Joint 3rd, 16 points",
+   "note": "Two points behind joint leaders Zungrese and Fulmine Sorianello after nine rounds. A win can put them level with or past the top, depending on the other results.",
+   "asof": "2026-12-20",
+   "src": "https://vibosport.it/seconda-categoria-il-san-calogero-torna-a-casa-e-festeggia-con-una-vittoria/",
+   "srcName": "Vibo Sport"
+  }
+ ],
+ "watch": [
+  {
+   "until": "2026-12-27",
+   "when": "Dec 27",
+   "title": "Catanzaro v Empoli",
+   "text": "A home match against a side in the relegation places. A win opens space; a loss lets the pack close in."
+  },
+  {
+   "until": "2027-01-04",
+   "when": "Jan 4",
+   "title": "Vis Pesaro v Pescara",
+   "text": "Last place against third. Worth watching for one question: can Vis Pesaro get off the bottom?"
+  },
+  {
+   "until": "2027-02-01",
+   "when": "Dec 28 to Feb 1",
+   "title": "Italy's winter transfer window",
+   "text": "Clubs in trouble buy help and lend out players they are not using. Closes at 8 pm Italian time on Feb 1."
+  },
+  {
+   "until": "2027-02-03",
+   "when": "Feb 3",
+   "title": "Inter v Bologna, Coppa Italia quarterfinal",
+   "text": "One match, one winner. The cup is a shortcut into Europe."
+  },
+  {
+   "until": "2027-02-27",
+   "when": "Feb 27",
+   "title": "Kolos v Chornomorets",
+   "text": "Odesa's first league match after the winter break, against a club three points ahead of them."
+  },
+  {
+   "until": "2027-05-31",
+   "when": "All spring",
+   "title": "Vibonese, Reggina, Sambiase",
+   "text": "Three Calabrian clubs, one promotion place. Check Serie D Group I once a week."
+  }
+ ],
+ "europe": {
+  "updated": "2026-12-17",
+  "src": "https://eurocoeff.com/en/",
+  "rows": [
+   [
+    "England",
+    109.935
+   ],
+   [
+    "Italy",
+    95.732
+   ],
+   [
+    "Spain",
+    89.649
+   ],
+   [
+    "Germany",
+    88.438
+   ],
+   [
+    "France",
+    75.796
+   ],
+   [
+    "Portugal",
+    71.825
+   ],
+   [
+    "Belgium",
+    67.675
+   ],
+   [
+    "Netherlands",
+    59.187
+   ],
+   [
+    "Türkiye",
+    56.075
+   ],
+   [
+    "Greece",
+    48.512
+   ],
+   [
+    "Czechia",
+    48.45
+   ],
+   [
+    "Denmark",
+    46.931
+   ]
+  ]
+ }
+}
