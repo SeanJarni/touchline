@@ -1,6 +1,6 @@
 /* Keeps the app on the phone so it opens with no signal. VERSION is written by tools/build.py. */
-const VERSION = '41035849ed0d', CACHE = 'touchline-' + VERSION;
-const SHELL = ['./', 'index.html', 'app.js', 'map.js', 'data.json', 'manifest.webmanifest', 'fonts/archivo.woff2', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const VERSION = '339a70e5e10d', CACHE = 'touchline-' + VERSION;
+const SHELL = ['./', 'index.html', 'main.js?v=' + VERSION, 'map.js?v=' + VERSION, 'data.json', 'manifest.webmanifest', 'fonts/archivo.woff2', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('touchline-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 const late = ms => new Promise((_, no) => setTimeout(() => no(new Error('slow')), ms));
@@ -18,5 +18,5 @@ self.addEventListener('fetch', e => {
     }));
     return;
   }
-  e.respondWith(caches.match(req, {ignoreSearch: true}).then(r => r || fetch(req)));
+  e.respondWith(caches.match(req).then(r => r || fetch(req)));
 });
