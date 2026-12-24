@@ -92,10 +92,11 @@ V.club = id => {
   <p><a href="#table-${esc(c.table)}">See the full ${esc(f.t.name)} table</a></p><p class="src">Table through ${day(f.t.through)}. Source: <a href="${url(f.t.src)}">${esc(f.t.srcName)}</a></p>`
    : `<div class="note"><p>I could not verify a full current table for this group, so the app does not calculate what a win or loss would change. In general at this level: the group winner goes up, the next few clubs play off, and the bottom clubs risk dropping a step.</p></div><p class="src">Checked as of ${day(c.asof)}. Source: <a href="${url(c.src)}">${esc(c.srcName)}</a></p>`) + '</div>';
 };
+const land = i => i === 'upl' ? 'ukraine' : 'italy';
 V.tables = k => {
   if (k && D.tables[k]) tab = k; if (!D.tables[tab]) tab = Object.keys(D.tables)[0];
   const t = D.tables[tab], full = t.rows[0].length > 4, mine = new Set(D.clubs.filter(c => c.table === tab).map(c => c.team)); let last;
-  return `<div class="top"><div class="col"><h1>Tables</h1>${stamp()}</div></div><div class="col"><div class="pick">${Object.entries(D.tables).map(([i, x]) => `<button data-tab="${esc(i)}" aria-pressed="${i === tab}">${esc(x.name.replace('Ukrainian Premier League', 'Ukraine').replace(' Calabria', ''))}</button>`).join('')}</div>
+  return `<div class="top"><div class="col"><h1>Tables</h1>${stamp()}</div></div><div class="col"><div class="seg">${[['italy', 'Italy'], ['ukraine', 'Ukraine']].map(([i, n]) => `<button data-tc="${i}" aria-pressed="${i === land(tab)}">${n}</button>`).join('')}</div><div class="pick lg">${Object.entries(D.tables).filter(([i]) => land(i) === land(tab)).map(([i, x]) => `<button data-tab="${esc(i)}" aria-pressed="${i === tab}">${esc(x.name.replace('Ukrainian Premier League', 'Premier League').replace(' Calabria', ''))}</button>`).join('')}</div>
   <h2>${esc(t.name)}</h2><table><thead><tr><th>#</th><th>Club</th>${full ? '<th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th>' : '<th>P</th>'}<th>Pts</th></tr></thead><tbody>` +
   t.rows.map((r, i) => { const z = zoneAt(tab, i + 1), h = z !== last ? `<tr class="zone z ${z[2]}"><th colspan="${full ? 8 : 4}" class="z ${z[2]}">${esc(z[3])}</th></tr>` : ''; last = z; const gd = r[5] - r[6];
     return h + `<tr class="${mine.has(r[0]) ? 'me' : ''}"><td>${i + 1}</td><td>${esc(r[0])}${t.ded && t.ded[r[0]] ? ' *' : ''}</td>${full ? `<td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${gd > 0 ? '+' : ''}${gd}</td><td>${r[7]}</td>` : `<td>${r[1]}</td><td>${r[2]}</td>`}</tr>`; }).join('') + '</tbody></table>' +
@@ -190,6 +191,7 @@ view.addEventListener('click', e => {
     const n = view.querySelector(m.mc ? '.seg [aria-pressed=true]' : '.pick [aria-pressed=true]'); n.focus({preventScroll: true}); if (!m.mc) p.scrollLeft = Math.max(p.scrollLeft, n.offsetLeft + n.offsetWidth - p.clientWidth - p.offsetLeft + 18);
     return;
   }
+  if (m.tc) { if (m.tc !== land(tab)) { view.innerHTML = V.tables(Object.keys(D.tables).find(i => land(i) === m.tc)); } view.querySelector('.seg [aria-pressed=true]').focus({preventScroll: true}); return; }
   const x = b.parentElement.scrollLeft, id = b.dataset.tab ? 'tab' : 'lg', val = b.dataset[id];
   view.innerHTML = b.dataset.tab ? V.tables(val) : V.leagues(val);
   const p = view.querySelector('.pick'); p.scrollLeft = x; const n = p.querySelector('[aria-pressed=true]'); n.focus({preventScroll: true}); n.scrollIntoView({block: 'nearest', inline: 'nearest'});
