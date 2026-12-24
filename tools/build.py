@@ -26,5 +26,5 @@ if re.search('[\u2013\u2014]',json.dumps(d,ensure_ascii=False)): bad.append('dat
 if bad: print('NOT BUILT\n- '+'\n- '.join(bad)); sys.exit(1)
 html=(R/'tools/app.html').read_text().replace('/*BAKED*/',json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
 (R/'index.html').write_text(html)
-h=hashlib.sha256(html.encode()+(R/'app.js').read_bytes()+(R/'tools/sw.src.js').read_bytes()+b''.join(p.read_bytes() for p in sorted((R/'icons').glob('*.png')))).hexdigest()[:12]
+h=hashlib.sha256(html.encode()+(R/'app.js').read_bytes()+(R/'map.js').read_bytes()+(R/'tools/sw.src.js').read_bytes()+b''.join(p.read_bytes() for p in sorted((R/'icons').glob('*.png')))).hexdigest()[:12]
 (R/'sw.js').write_text((R/'tools/sw.src.js').read_text().replace('@@V@@',h)); print('Built, version',h)

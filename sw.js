@@ -1,6 +1,6 @@
 /* Keeps the app on the phone so it opens with no signal. VERSION is written by tools/build.py. */
-const VERSION = 'a619f574b825', CACHE = 'touchline-' + VERSION;
-const SHELL = ['./', 'index.html', 'app.js', 'data.json', 'manifest.webmanifest', 'fonts/archivo.woff2', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const VERSION = 'f1f90a13ac6a', CACHE = 'touchline-' + VERSION;
+const SHELL = ['./', 'index.html', 'app.js', 'map.js', 'data.json', 'manifest.webmanifest', 'fonts/archivo.woff2', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('touchline-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 const late = ms => new Promise((_, no) => setTimeout(() => no(new Error('slow')), ms));

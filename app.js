@@ -122,6 +122,32 @@ V.leagues = k => {
   VERDICT.map((r, i) => `<div class="row"><b>${i + 1}</b><div><b>${r[0]}</b><br>${r[1]}</div></div>`).join('') + '<div class="note"><p>The first five are known as the "big five". First place is hard to dispute. Second to fourth is a fair argument.</p></div>';
   return `<div class="top"><div class="col"><h1>Which league is which</h1></div></div><div class="col"><div class="pick">${[['italy','Italy'],['ukraine','Ukraine'],['europe','Europe ranked']].map(([i, n]) => `<button data-lg="${i}" aria-pressed="${i === lg}">${n}</button>`).join('')}</div>${lg === 'europe' ? europe() : tpl(lg)}</div>`;
 };
+/* Map: which regions have clubs in each league */
+const mp = {c: 'italy', l: 0, r: ''};
+const shade = (n, max) => { const t = max < 2 ? 1 : (n - 1) / (max - 1), a = [214,132,44], b = [255,206,92]; return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * Math.sqrt(t))).join()})`; };
+V.map = () => {
+  const M = window.MAP[mp.c], lg = M.leagues[mp.l], names = Object.keys(M.regions), cl = lg.clubs || {}, on = r => lg.all || cl[r];
+  const lit = names.filter(on), max = Math.max(1, ...Object.values(cl).map(x => x.length)), total = Object.values(cl).reduce((a, x) => a + x.length, 0);
+  const mine = Object.fromEntries(D.clubs.map(c => [c.team || c.name, c.id])), fs = mp.c === 'italy' ? 26 : 38;
+  const club = x => (mine[x[0]] ? `<a class="mine" href="#club-${esc(mine[x[0]])}">${esc(x[0])}</a>` : esc(x[0])) + (x[1] ? ` <i>(Group ${esc(x[1])})</i>` : '') + (x[2] ? ` <i>(plays in ${esc(x[2])} this season)</i>` : '');
+  const order = lit.slice().sort((a, b) => (cl[b] || []).length - (cl[a] || []).length || a.localeCompare(b));
+  const rows = mp.r ? [mp.r] : order, none = names.filter(r => !on(r));
+  const text = lg.all ? 'Every region lights up. From level 5 down, each region runs its own leagues, from Eccellenza to Terza Categoria.' : `${total} clubs from ${lit.length} of ${names.length} regions. The number is how many clubs. Brighter means more.`;
+  return `<div class="top"><div class="col"><h1>Where the clubs come from</h1><p>Pick a league, then tap a lit region.</p></div></div><div class="col">
+  <div class="seg">${[['italy', 'Italy'], ['ukraine', 'Ukraine']].map(([i, n]) => `<button data-mc="${i}" aria-pressed="${i === mp.c}">${n}</button>`).join('')}</div>
+  <div class="pick lg">${M.leagues.map((x, i) => `<button data-ml="${i}" aria-pressed="${i === mp.l}">${esc(x.name)}</button>`).join('')}</div>
+  <div class="mapcard"><h2>${esc(lg.name)}</h2><p>${text}</p><svg viewBox="-4 -4 ${M.w + 8} ${M.h + 8}" role="group" aria-label="Map of ${mp.c === 'italy' ? 'Italy' : 'Ukraine'}">` +
+  names.slice().sort((a, b) => (a === mp.r) - (b === mp.r)).map(r => `<path d="${M.regions[r][0]}" data-r="${esc(r)}"${on(r) ? ` class="on${r === mp.r ? ' sel' : ''}" tabindex="0" role="button" style="fill:${lg.all ? '#FFB547' : shade(cl[r].length, max)}"` : ''} aria-label="${esc(r)}${cl[r] ? ', ' + cl[r].length : ''}"></path>`).join('') +
+  (lg.all ? '' : lit.map(r => `<text x="${M.regions[r][1] + (r === 'Liguria' ? 42 : 0)}" y="${M.regions[r][2] + (r === 'Liguria' ? 14 : 0)}" font-size="${fs}"${r === 'Liguria' ? ' style="fill:#fff"' : ''}>${cl[r].length}</text>`).join('')) +
+  `</svg><small>Map outlines: Natural Earth, public domain</small></div>
+  <div id="regs">` + (mp.r ? '<button class="all" data-mr="">Show all regions</button>' : '') +
+  (lg.all ? (mp.r && mp.r !== 'Calabria' ? `<div class="reg"><h3>${esc(mp.r)}</h3><p>Runs its own leagues at levels 5 to 9. I have checked the group counts only for Calabria.</p></div>`
+    : `<div class="reg"><h3>Calabria</h3><p>Eccellenza: 1 group. Promozione: 2. Prima Categoria: 4. Seconda Categoria: 5. Terza Categoria is run by province.</p><p>Yours: ${D.clubs.filter(c => c.tier > 4 && c.group !== 'Ukraine').map(c => club([c.team || c.name])).join(', ')}</p></div>`)
+   : rows.map(r => `<div class="reg"><h3><span>${esc(r)}</span><span>${cl[r].length}</span></h3><p>${cl[r].map(club).join(', ')}</p></div>`).join('')) + '</div>' +
+  (none.length && !mp.r ? `<p class="stamp"><b>No clubs at this level:</b> ${esc(list(none))}.</p>` : '') +
+  (mp.c === 'ukraine' ? '<p class="stamp">Clubs are placed by the region they represent. Some play elsewhere, mostly because of the war. The city of Kyiv and the region around it are shown as one. Crimea is shown as part of Ukraine, as the UN General Assembly recognizes.</p>' : '') +
+  '<p class="src">Your clubs are in red. Club lists are for the 2026-27 season, checked December 24, 2026, and stay the same until summer.</p></div>';
+};
 V.learn = () => $('#t-learn').innerHTML;
 V.about = () => $('#t-about').innerHTML;
 V.follow = () => { const today = new Date().toLocaleDateString('en-CA'), w = D.watch.filter(x => x.until >= today);
@@ -138,6 +164,7 @@ V.sources = () => `<div class="top"><div class="col"><h1>Sources and dates</h1><
   <h2>Local clubs without a table</h2><ul>${D.clubs.filter(c => !c.table).map(c => `<li><b>${esc(c.name)}</b>, ${day(c.asof)}: <a href="${url(c.src)}">${esc(c.srcName)}</a></li>`).join('')}</ul>
   <h2>Rules, checked December 23, 2026</h2><ul>
   <li><a href="https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A">Serie A places and ties</a> (Wikipedia)</li><li><a href="https://www.virgilio.it/sport/serie-b-le-regole-per-decidere-playoff-e-playout-641437">Serie B playoffs and play-out</a> (Virgilio Sport)</li><li><a href="https://www.calcioweb.eu/serie-c/la-serie-c-2026-27-pronta-a-partire-definiti-i-gironi-e-i-calendari/10729385/">Serie C format</a> (CalcioWeb). Sources differ on whether the play-out is cancelled at 8 points or above 8.</li><li><a href="https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_D">Serie D format</a> (Wikipedia)</li><li><a href="https://www.tuttocalciocalabria.it/promozione/promozione-calabrese-girone-b-risultati-classifica-classifica-marcatori-2026-27-8062">Promozione Calabria places</a> (Tutto Calcio Calabria)</li><li><a href="https://calabria.lnd.it/regionale/prima-categoria-organico-e-gironi-della-stagione-sportiva-2026-2027/">Prima Categoria groups</a> (FIGC-LND Calabria, official)</li><li><a href="https://isport.ua/ua/football/ukrayina/7253742-tablitsya-upl-kolos-nazdognav-dinamo-na-vershini-rukh-opustivsya-na-dno">Ukrainian Premier League rules</a> (iSport)</li><li><a href="https://en.wikipedia.org/wiki/2027%E2%80%9328_UEFA_Champions_League">UEFA places by country, 2027-28</a> (Wikipedia)</li><li><a href="https://digitalhub.fifa.com/m/696d877ea35ca761/original/Regulations-on-the-Status-and-Transfer-of-Players-January-2026-edition.pdf">Transfer and loan rules</a> (FIFA, official)</li><li><a href="https://sport.sky.it/calciomercato/2026/12/22/calciomercato-serie-a-2027-quando-inizia-data">Italy's winter window</a> (Sky Sport). It was first set to open January 2.</li><li><a href="https://www.calcioefinanza.it/2026/12/17/tabellone-coppa-italia-ottavi-di-finale-2026-2027/">Coppa Italia bracket</a> (Calcio e Finanza)</li></ul>
+  <h2>Map, checked December 24, 2026</h2><ul><li><a href="https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_C">Serie C clubs</a> (Wikipedia)</li><li><a href="https://www.corrieredellosport.it/news/calcio/serie-d/2026/08/07-150392294/la_ternana_con_le_toscane">Serie D groups</a> (Corriere dello Sport)</li><li>Ukraine: <a href="https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Premier_League">Premier</a>, <a href="https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_First_League">First</a> and <a href="https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League">Second League</a> clubs and grounds (Wikipedia)</li></ul><p>The sources list clubs, not always regions. I placed the rest by each club's home town.</p>
   <h2>War in Ukraine</h2><ul><li><a href="https://www.pravda.com.ua/eng/news/2026/12/17/8068212/">League office and stadium damage</a> (Ukrainska Pravda)</li><li><a href="https://intent.press/en/moretoread/158887/">Chornomorets stadium attack</a> (Intent)</li><li><a href="https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Chornomorets_Odesa_season">Chornomorets season log</a> (Wikipedia)</li></ul>
   <p>General explanations, such as how a loan works, are common knowledge of the sport and carry no single source. The second league ranking is opinion and is labeled that way.</p></div>`;
 
@@ -150,8 +177,19 @@ const route = keep => {
   if (!keep) scroller.scrollTop = 0;
 };
 addEventListener('hashchange', () => route());
+const tapMap = r => { if (!r.classList.contains('on')) return; mp.r = mp.r === r.dataset.r ? '' : r.dataset.r; view.innerHTML = V.map(); if (mp.r) { const q = $('#regs'), over = q.getBoundingClientRect().top + 130 - scroller.getBoundingClientRect().bottom; if (over > 0) scroller.scrollTop += over; } };
+view.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset?.r) { e.preventDefault(); tapMap(e.target); } });
 view.addEventListener('click', e => {
+  const path = e.target.closest('path[data-r]'); if (path) return tapMap(path);
   const b = e.target.closest('button'); if (!b) return;
+  const m = b.dataset;
+  if (m.mc || m.ml || m.mr === '') {
+    const k = view.querySelector('.pick').scrollLeft;
+    if (m.mc) { mp.c = m.mc; mp.l = 0; } if (m.ml) mp.l = +m.ml; mp.r = '';
+    view.innerHTML = V.map(); const p = view.querySelector('.pick'); if (!m.mc) p.scrollLeft = k;
+    const n = view.querySelector(m.mc ? '.seg [aria-pressed=true]' : '.pick [aria-pressed=true]'); n.focus({preventScroll: true}); if (!m.mc) p.scrollLeft = Math.max(p.scrollLeft, n.offsetLeft + n.offsetWidth - p.clientWidth - p.offsetLeft + 18);
+    return;
+  }
   const x = b.parentElement.scrollLeft, id = b.dataset.tab ? 'tab' : 'lg', val = b.dataset[id];
   view.innerHTML = b.dataset.tab ? V.tables(val) : V.leagues(val);
   const p = view.querySelector('.pick'); p.scrollLeft = x; const n = p.querySelector('[aria-pressed=true]'); n.focus({preventScroll: true}); n.scrollIntoView({block: 'nearest', inline: 'nearest'});
@@ -171,7 +209,7 @@ const refresh = async () => {
     state = 'ok';
   } catch (e) { state = 'failed'; asked = 0; }
   const h = location.hash.slice(1);
-  if ((at(D) !== was || state !== before) && !/^(learn|about|leagues?)/.test(h)) route(true);
+  if ((at(D) !== was || state !== before) && !/^(learn|about|leagues?|map)/.test(h)) route(true);
 };
 route(); refresh();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
