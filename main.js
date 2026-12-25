@@ -19,6 +19,11 @@ const Z = {
 const zones = k => Z[k] || (k.startsWith('serieC') ? Z.serieC : k.startsWith('serieD') ? Z.serieD : Z.prom);
 const zoneAt = (k, p) => zones(k).find(z => p >= z[0] && p <= z[1]);
 
+/* Club colours as a plain two-colour shield (not the real crests). Clubs not listed get a neutral one. */
+const HUE = {};
+`Bologna,Cosenza,Crotone,Genoa,Cagliari:#B3202C,#1B2E5F|Catanzaro,Roma,Benevento:#F2C230,#B3202C|Lecce:#F2C230,#C4202E|Vis Pesaro,Monza,Mantova,Südtirol,Padova,Vicenza:#fff,#C9252D|Reggina,Arezzo:#7A1F33,#fff|Chornomorets Odesa,Inter,Atalanta,Pisa:#1B55A8,#14161C|Shakhtar Donetsk:#F27A1A,#14161C|Dynamo Kyiv,Empoli,Sampdoria:#2563C0,#fff|Karpaty Lviv,Obolon Kyiv,Avellino:#1E8A4A,#fff|Zorya Luhansk,Juventus,Udinese,Ascoli,Cesena:#14161C,#fff|Veres Rivne,Milan:#C4202E,#14161C|Bukovyna Chernivtsi:#F2C230,#14161C|Lazio,Napoli,Virtus Entella:#6DB6E8,#fff|Como:#2B66B8,#fff|Frosinone,Modena,Verona,Juve Stabia,Parma,Carrarese:#F2C230,#24509E|Torino:#7A2230,#7A2230|Fiorentina:#5B2C86,#5B2C86|Sassuolo:#1E8A4A,#14161C|Venezia:#E07A2C,#1E6B47|Palermo:#F0A6BE,#14161C|Cremonese:#9AA1A8,#C4202E`.split('|').forEach(x => { const [n, c] = x.split(':'); n.split(',').forEach(k => HUE[k] = c.split(',')); });
+const shield = n => { const [a, b] = HUE[n] || ['#8FA29C', '#6F827C'], d = 'M1.500 1.500h13V10c0 4-2.700 7-6.500 8.800C4.200 17 1.500 14 1.500 10z'; return `<svg class="sh" viewBox="0 0 16 20" aria-hidden="true"><path d="${d}" fill="${a}"/><path d="M8 1.500h6.500V10c0 4-2.700 7-6.500 8.800z" fill="${b}"/><path d="${d}" fill="none" stroke="#8A9993" stroke-width="1"/></svg>`; };
+
 let D = JSON.parse($('#baked').textContent), state = 'checking', tab = 'serieA', lg = 'italy';
 const good = d => d && d.updated && d.tables && Array.isArray(d.clubs) && Object.values(d.tables).every(t => Array.isArray(t.rows) && t.rows.length > 9);
 const at = d => +new Date(d.updated);
@@ -26,8 +31,8 @@ try { const s = JSON.parse(localStorage.getItem('touchline.data')); if (good(s) 
 
 const stamp = () => {
   const old = Date.now() - at(D) > 10 * 864e5;
-  const when = new Date(D.updated).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'});
-  return `<p class="stamp"><b class="${old ? 'warn' : ''}">Tables last updated ${esc(when)} ET</b>${old ? '. This is overdue, so check the source link before relying on it.' : ''}${state === 'failed' ? '<br>Could not reach the newest tables. Showing the saved copy.' : ''}</p>`;
+  const when = new Date(D.updated).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'}).replace(/\s+(AM|PM)$/, '\u00a0$1');
+  return `<p class="stamp"><b class="${old ? 'warn' : ''}">Tables last updated ${esc(when)}\u00a0ET</b>${old ? '. This is overdue, so check the source link before relying on it.' : ''}${state === 'failed' ? '<br>Could not reach the newest tables. Showing the saved copy.' : ''}</p>`;
 };
 const find = c => {
   const t = D.tables[c.table]; if (!t) return null;
@@ -71,18 +76,18 @@ const V = {};
 V.clubs = () => {
   const lad = (g, names) => names.map(([n, name]) => {
     const cs = D.clubs.filter(c => (g === 'Ukraine') === (c.group === 'Ukraine') && c.tier === n);
-    return `<li><span class="t">${name}</span><span class="c">${cs.map(c => `<a href="#club-${esc(c.id)}">${esc(c.name.replace(' Odesa', ''))}</a>`).join('') || '<span>none of yours</span>'}</span></li>`; }).join('');
+    return `<li><span class="t ${g === 'Ukraine' ? 'ua' : 't' + n}">${name}</span><span class="c">${cs.map(c => `<a href="#club-${esc(c.id)}">${shield(c.team || c.name)}${esc(c.name.replace(' Odesa', ''))}</a>`).join('') || '<span>none of yours</span>'}</span></li>`; }).join('');
   const groups = [...new Set(D.clubs.map(c => c.group))];
   return `<div class="top"><div class="col"><h1>Where your clubs stand</h1><p>Top of the ladder is the top of the sport. Clubs can move a step up or down each summer.</p>
   <ol class="ladder">${lad('Italy', [[1,'Serie A'],[2,'Serie B'],[3,'Serie C'],[4,'Serie D'],[5,'Eccellenza'],[6,'Promozione'],[7,'Prima Categoria'],[8,'Seconda Categoria']])}</ol>
   <ol class="ladder">${lad('Ukraine', [[1,'Ukraine: Premier League']])}</ol>${stamp()}</div></div><div class="col">` +
   groups.map(g => `<h2>${esc(g)}</h2>` + D.clubs.filter(c => c.group === g).map(c => { const f = find(c);
-    return `<a class="club" href="#club-${esc(c.id)}"><div class="r"><b>${esc(c.name)}</b><span>${f ? `${ord(f.pos)} of ${f.R.length}` : esc(c.pos || '')}</span></div><small>${esc(c.league)}${f ? ` &middot; ${pts(f.pts)} &middot; <span class="z ${f.z[2]}">${esc(f.z[3])}</span>` : ''}</small></a>`; }).join('')).join('') + '</div>';
+    return `<a class="club" href="#club-${esc(c.id)}"><div class="r"><b>${shield(c.team || c.name)}${esc(c.name)}</b><span>${f ? `${ord(f.pos)} of ${f.R.length}` : esc(c.pos || '')}</span></div><small>${esc(c.league)}${f ? ` &middot; ${pts(f.pts)} &middot; <span class="z ${f.z[2]}">${esc(f.z[3])}</span>` : ''}</small></a>`; }).join('')).join('') + '</div>';
 };
 V.club = id => {
   const c = D.clubs.find(x => x.id === id); if (!c) return V.clubs();
   const f = find(c), o = f && outcomes(c, f), today = new Date().toLocaleDateString('en-CA');
-  return `<div class="top"><div class="col"><a class="back" href="#clubs">&larr; All clubs</a><h1>${esc(c.name)}</h1><p>${esc(c.place)}<br>${esc(c.league)}, level ${c.tier} of ${c.group === 'Ukraine' ? 'the Ukrainian' : 'the Italian'} ladder</p>` +
+  return `<div class="top"><div class="col"><a class="back" href="#clubs">&larr; All clubs</a><h1>${shield(c.team || c.name)}${esc(c.name)}</h1><p>${esc(c.place)}<br>${esc(c.league)}, level ${c.tier} of ${c.group === 'Ukraine' ? 'the Ukrainian' : 'the Italian'} ladder</p>` +
   (f ? `<div class="big"><div><b>${ord(f.pos)}</b>of ${f.R.length} clubs</div><div><b>${f.pts}</b>points</div><div><b>${Math.max(0, f.rounds - f.P)}</b>matches left</div></div>${stamp()}` : `<div class="big"><div><b style="font-size:26px">${esc(c.pos)}</b></div></div>`) + '</div></div><div class="col">' +
   (f ? `<h2>Where that puts them</h2><p>In <span class="z ${f.z[2]}">${esc(f.z[4])}</span>.</p><ul>${gaps(c, f).map(x => `<li>${x}</li>`).join('')}</ul>` : '') +
   `<p>${esc(c.note)}</p>` +
@@ -98,8 +103,8 @@ V.tables = k => {
   const t = D.tables[tab], full = t.rows[0].length > 4, mine = new Set(D.clubs.filter(c => c.table === tab).map(c => c.team)); let last;
   return `<div class="top"><div class="col"><h1>Tables</h1>${stamp()}</div></div><div class="col"><div class="seg">${[['italy', 'Italy'], ['ukraine', 'Ukraine']].map(([i, n]) => `<button data-tc="${i}" aria-pressed="${i === land(tab)}">${n}</button>`).join('')}</div><div class="pick lg">${Object.entries(D.tables).filter(([i]) => land(i) === land(tab)).map(([i, x]) => `<button data-tab="${esc(i)}" aria-pressed="${i === tab}">${esc(x.name.replace('Ukrainian Premier League', 'Premier League').replace(' Calabria', ''))}</button>`).join('')}</div>
   <h2>${esc(t.name)}</h2><table><thead><tr><th>#</th><th>Club</th>${full ? '<th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th>' : '<th>P</th>'}<th>Pts</th></tr></thead><tbody>` +
-  t.rows.map((r, i) => { const z = zoneAt(tab, i + 1), h = z !== last ? `<tr class="zone z ${z[2]}"><th colspan="${full ? 8 : 4}" class="z ${z[2]}">${esc(z[3])}</th></tr>` : ''; last = z; const gd = r[5] - r[6];
-    return h + `<tr class="${mine.has(r[0]) ? 'me' : ''}"><td>${i + 1}</td><td>${esc(r[0])}${t.ded && t.ded[r[0]] ? ' *' : ''}</td>${full ? `<td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${gd > 0 ? '+' : ''}${gd}</td><td>${r[7]}</td>` : `<td>${r[1]}</td><td>${r[2]}</td>`}</tr>`; }).join('') + '</tbody></table>' +
+  t.rows.map((r, i) => { const z = zoneAt(tab, i + 1), h = z !== last ? `<tr class="zone"><th colspan="${full ? 8 : 4}" class="${z[2]}${z[3] === 'Champions League' || tab === 'upl' && i === 0 ? ' cl' : ''}"><span>${esc(z[3])}</span></th></tr>` : ''; last = z; const gd = r[5] - r[6];
+    return h + `<tr class="${mine.has(r[0]) ? 'me' : ''}"><td>${i + 1}</td><td>${full && !tab.startsWith('serieC') ? shield(r[0]) : ''}${esc(r[0])}${t.ded && t.ded[r[0]] ? ' *' : ''}</td>${full ? `<td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${gd > 0 ? '+' : ''}${gd}</td><td>${r[7]}</td>` : `<td>${r[1]}</td><td>${r[2]}</td>`}</tr>`; }).join('') + '</tbody></table>' +
   (Object.keys(t.ded || {}).length ? `<p class="stamp">* Points deducted, already taken off: ${esc(Object.entries(t.ded).map(([n, x]) => `${n} ${x}`).join(', '))}.</p>` : '') +
   `<p class="stamp">Your clubs are shaded. Labels show what each place would mean if the season ended today. Cup results can shift European places.</p><p class="src">Matches through ${day(t.through)}. Source: <a href="${url(t.src)}">${esc(t.srcName)}</a></p></div>`;
 };
@@ -121,11 +126,11 @@ V.leagues = k => {
   `<p class="src">Five-year totals as of ${day(E.updated)}, which move after every European match week. Source: <a href="${url(E.src)}">EuroCoeff</a>, using UEFA's method. Ukraine is 23rd in the list that sets next season's places.</p>
   <h2>By overall weight: my judgment</h2><p>This one is opinion. I weighed four things: European results, depth of strong clubs, money and pull on top players, and worldwide following. Change the weights and the order changes.</p>` +
   VERDICT.map((r, i) => `<div class="row"><b>${i + 1}</b><div><b>${r[0]}</b><br>${r[1]}</div></div>`).join('') + '<div class="note"><p>The first five are known as the "big five". First place is hard to dispute. Second to fourth is a fair argument.</p></div>';
-  return `<div class="top"><div class="col"><h1>Which league is which</h1></div></div><div class="col"><div class="pick">${[['italy','Italy'],['ukraine','Ukraine'],['europe','Europe ranked']].map(([i, n]) => `<button data-lg="${i}" aria-pressed="${i === lg}">${n}</button>`).join('')}</div>${lg === 'europe' ? europe() : tpl(lg)}</div>`;
+  return `<div class="top"><div class="col"><h1>Which league is which</h1></div></div><div class="col"><div class="seg gold">${[['italy','Italy'],['ukraine','Ukraine'],['europe','Europe ranked']].map(([i, n]) => `<button data-lg="${i}" aria-pressed="${i === lg}">${n}</button>`).join('')}</div>${lg === 'europe' ? europe() : tpl(lg)}</div>`;
 };
 /* Map: which regions have clubs in each league */
 const mp = {c: 'italy', l: 0, r: ''};
-const shade = (n, max) => { const t = max < 2 ? 1 : (n - 1) / (max - 1), a = [214,132,44], b = [255,206,92]; return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * Math.sqrt(t))).join()})`; };
+const shade = (n, max) => { const t = max < 2 ? 1 : (n - 1) / (max - 1), a = [197,148,82], b = [255,217,108]; return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * Math.sqrt(t))).join()})`; };
 V.map = () => {
   const M = window.MAP[mp.c], lg = M.leagues[mp.l], names = Object.keys(M.regions), cl = lg.clubs || {}, on = r => lg.all || cl[r];
   const lit = names.filter(on), max = Math.max(1, ...Object.values(cl).map(x => x.length)), total = Object.values(cl).reduce((a, x) => a + x.length, 0);
@@ -137,17 +142,17 @@ V.map = () => {
   return `<div class="top"><div class="col"><h1>Where the clubs come from</h1><p>Pick a league, then tap a lit region.</p></div></div><div class="col">
   <div class="seg">${[['italy', 'Italy'], ['ukraine', 'Ukraine']].map(([i, n]) => `<button data-mc="${i}" aria-pressed="${i === mp.c}">${n}</button>`).join('')}</div>
   <div class="pick lg">${M.leagues.map((x, i) => `<button data-ml="${i}" aria-pressed="${i === mp.l}">${esc(x.name)}</button>`).join('')}</div>
-  <div class="mapcard"><h2>${esc(lg.name)}</h2><p>${text}</p><svg viewBox="-4 -4 ${M.w + 8} ${M.h + 8}" role="group" aria-label="Map of ${mp.c === 'italy' ? 'Italy' : 'Ukraine'}">` +
-  names.slice().sort((a, b) => (a === mp.r) - (b === mp.r)).map(r => `<path d="${M.regions[r][0]}" data-r="${esc(r)}"${on(r) ? ` class="on${r === mp.r ? ' sel' : ''}" tabindex="0" role="button" style="fill:${lg.all ? '#FFB547' : shade(cl[r].length, max)}"` : ''} aria-label="${esc(r)}${cl[r] ? ', ' + cl[r].length : ''}"></path>`).join('') +
+  <div class="mapcard"><h2>${esc(lg.name)}</h2><p>${text}</p><svg viewBox="-4 -4 ${M.w + 8} ${M.h + 8}" role="group" aria-label="Map of ${mp.c === 'italy' ? 'Italy' : 'Ukraine'}"><g class="glow">` +
+  names.slice().sort((a, b) => (a === mp.r) - (b === mp.r) || !!on(a) - !!on(b)).map(r => `<path d="${M.regions[r][0]}" data-r="${esc(r)}"${on(r) ? ` class="on${r === mp.r ? ' sel' : ''}" tabindex="0" role="button" style="fill:${lg.all ? '#EBC05F' : shade(cl[r].length, max)}"` : ''} aria-label="${esc(r)}${cl[r] ? ', ' + cl[r].length : ''}"></path>`).join('') + '</g>' +
   (lg.all ? '' : lit.map(r => `<text x="${M.regions[r][1] + (r === 'Liguria' ? 42 : 0)}" y="${M.regions[r][2] + (r === 'Liguria' ? 14 : 0)}" font-size="${fs}"${r === 'Liguria' ? ' style="fill:#fff"' : ''}>${cl[r].length}</text>`).join('')) +
   `</svg><small>Map outlines: Natural Earth, public domain</small></div>
   <div id="regs">` + (mp.r ? '<button class="all" data-mr="">Show all regions</button>' : '') +
-  (lg.all ? (mp.r && mp.r !== 'Calabria' ? `<div class="reg"><h3>${esc(mp.r)}</h3><p>Runs its own leagues at levels 5 to 9. I have checked the group counts only for Calabria.</p></div>`
-    : `<div class="reg"><h3>Calabria</h3><p>Eccellenza: 1 group. Promozione: 2. Prima Categoria: 4. Seconda Categoria: 5. Terza Categoria is run by province.</p><p>Yours: ${D.clubs.filter(c => c.tier > 4 && c.group !== 'Ukraine').map(c => club([c.team || c.name])).join(', ')}</p></div>`)
-   : rows.map(r => `<div class="reg"><h3><span>${esc(r)}</span><span>${cl[r].length}</span></h3><p>${cl[r].map(club).join(', ')}</p></div>`).join('')) + '</div>' +
+  (lg.all ? (mp.r && mp.r !== 'Calabria' ? `<div class="reg wide"><h3>${esc(mp.r)}</h3><p>Runs its own leagues at levels 5 to 9. I have checked the group counts only for Calabria.</p></div>`
+    : `<div class="reg wide"><h3>Calabria</h3><p>Eccellenza: 1 group. Promozione: 2. Prima Categoria: 4. Seconda Categoria: 5. Terza Categoria is run by province.</p><p>Yours: ${D.clubs.filter(c => c.tier > 4 && c.group !== 'Ukraine').map(c => club([c.team || c.name])).join(', ')}</p></div>`)
+   : rows.map(r => `<div class="reg"><div><h3>${esc(r)}</h3><p>${cl[r].map(club).join(', ')}</p></div><svg data-fit aria-hidden="true"><path d="${M.regions[r][0]}"/></svg><span class="n">${cl[r].length}</span></div>`).join('')) + '</div>' +
   (none.length && !mp.r ? `<p class="stamp"><b>No clubs at this level:</b> ${esc(list(none))}.</p>` : '') +
   (mp.c === 'ukraine' ? '<p class="stamp">Clubs are placed by the region they represent. Some play elsewhere, mostly because of the war. The city of Kyiv and the region around it are shown as one. Crimea is shown as part of Ukraine, as the UN General Assembly recognizes.</p>' : '') +
-  '<p class="src">Your clubs are in red. Club lists are for the 2026-27 season, checked December 24, 2026, and stay the same until summer.</p></div>';
+  '<p class="src"><span class="keyred">Your clubs are in red.</span> Club lists are for the 2026-27 season, checked December 24, 2026, and stay the same until summer.</p></div>';
 };
 V.learn = () => $('#t-learn').innerHTML;
 V.about = () => $('#t-about').innerHTML;
@@ -169,13 +174,18 @@ V.sources = () => `<div class="top"><div class="col"><h1>Sources and dates</h1><
   <h2>War in Ukraine</h2><ul><li><a href="https://www.pravda.com.ua/eng/news/2026/12/17/8068212/">League office and stadium damage</a> (Ukrainska Pravda)</li><li><a href="https://intent.press/en/moretoread/158887/">Chornomorets stadium attack</a> (Intent)</li><li><a href="https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Chornomorets_Odesa_season">Chornomorets season log</a> (Wikipedia)</li></ul>
   <p>General explanations, such as how a loan works, are common knowledge of the sport and carry no single source. The second league ranking is opinion and is labeled that way.</p></div>`;
 
+/* Zoom each little region outline to fill its box */
+const fit = () => view.querySelectorAll('svg[data-fit]').forEach(s => { const b = s.firstElementChild.getBBox(); s.setAttribute('viewBox', [b.x, b.y, b.width, b.height].join(' ')); });
+new MutationObserver(fit).observe(view, {childList: true});
+let shown = '';
 const route = keep => {
   const h = decodeURIComponent(location.hash.slice(1)) || 'clubs', m = h.match(/^(club|table|league)-(.+)$/);
   let main = h;
   if (m) { main = {club:'clubs', table:'tables', league:'leagues'}[m[1]]; view.innerHTML = m[1] === 'club' ? V.club(m[2]) : V[main](m[2]); }
   else { if (!V[h] || h === 'club') main = 'clubs'; view.innerHTML = V[main](); }
   document.querySelectorAll('nav.tabs a').forEach(a => a.getAttribute('href') === '#' + main ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (!keep) scroller.scrollTop = 0;
+  document.body.dataset.tab = main; $('meta[name=theme-color]').content = main === 'map' ? '#1D3E68' : '#1E3F38';
+  if (!keep) { scroller.scrollTop = 0; if (shown && shown !== h) { view.classList.remove('in'); void view.offsetWidth; view.classList.add('in'); } shown = h; }
 };
 addEventListener('hashchange', () => route());
 const tapMap = r => { if (!r.classList.contains('on')) return; mp.r = mp.r === r.dataset.r ? '' : r.dataset.r; view.innerHTML = V.map(); if (mp.r) { const q = $('#regs'), over = q.getBoundingClientRect().top + 130 - scroller.getBoundingClientRect().bottom; if (over > 0) scroller.scrollTop += over; } };
